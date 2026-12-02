@@ -1,36 +1,14 @@
-# Spirtsmen — Android MVP
+# Spirtsmen
 
-Тёмное Android-приложение на Kotlin + Jetpack Compose. Дневник, календарь и синхронизация через Firebase Authentication (анонимный вход) и Cloud Firestore.
+Android-приложение для дневника питания. Сборка выполняется GitHub Actions.
 
-## Настройка Firebase (обязательно перед сборкой)
-1. Создай проект в https://console.firebase.google.com/
-2. Добавь Android-приложение с package name `com.spirtsmen.app`.
-3. Скачай `google-services.json` и положи его в папку `app/`.
-4. В Firebase Authentication включи **Anonymous** sign-in.
-5. Создай Firestore Database.
-6. В Firestore Rules опубликуй:
+## Автоматическая сборка APK
 
-```javascript
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /users/{userId}/days/{dayId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
-    }
-  }
-}
-```
+- Загрузи содержимое этой папки в корень GitHub-репозитория.
+- В `app/google-services.json` должен находиться конфиг Android-приложения Firebase с package name `com.spirtsmen.app`.
+- После push в ветку `main` или `master` сборка запустится автоматически. Её также можно запустить вручную через **Actions → Build Android APK → Run workflow**.
+- После успешной сборки открой запуск workflow, прокрути до **Artifacts** и скачай `Spirtsmen-APK`.
 
-Анонимный UID привязан к установке приложения. Если очистить данные приложения или переустановить его, пользователь может получить новый UID. Для стабильной синхронизации между устройствами следующим этапом нужно добавить вход по email/Google и привязку профиля.
+## Иконка
 
-## Сборка APK через GitHub с телефона
-1. Создай новый пустой репозиторий на GitHub.
-2. Загрузи содержимое этого проекта в репозиторий.
-3. Добавь `app/google-services.json` из Firebase.
-4. Открой вкладку **Actions**. Workflow `Build Android APK` соберёт APK.
-5. Открой завершившийся запуск → **Artifacts** → `Spirtsmen-debug-apk`. Скачай ZIP, распакуй и установи APK.
-
-Для установки Android может попросить разрешить установку приложений из браузера/файлового менеджера.
-
-## Цели в MVP
-Калории 2750–2950 ккал; белки 135–155 г; жиры 75–85 г; углеводы 385–405 г.
+Иконка уже подключена через Android manifest. Исходная графика хранится в `app/src/main/res/drawable/ic_launcher_foreground.png`, а адаптивные иконки — в `mipmap-anydpi-v26`.
